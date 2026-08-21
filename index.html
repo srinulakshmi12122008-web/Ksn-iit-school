@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KSN School | Enhances the Abilities</title>
+<meta name="description" content="KSN School — Enhances the Abilities. A modern school website.">
+<style>
+:root{
+  --navy:#0b1f3a; --blue:#145da0; --sky:#eaf5ff; --gold:#f2b84b;
+  --white:#fff; --text:#243247; --muted:#64748b; --border:#e5eaf0;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:var(--text);background:#f8fafc;line-height:1.6}
+a{text-decoration:none;color:inherit}
+.container{width:min(1120px,92%);margin:auto}
+header{position:sticky;top:0;z-index:20;background:rgba(11,31,58,.96);backdrop-filter:blur(10px);color:#fff}
+.nav{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800}
+.logo-img{width:52px;height:52px;object-fit:contain;border-radius:10px;background:#fff;padding:3px}.big-logo-img{width:190px;height:190px;object-fit:contain;border-radius:18px;background:#fff;padding:8px;margin:0 auto 18px;display:block;border:4px solid rgba(242,184,75,.9)}
+.brand small{display:block;color:#cbd5e1;font-weight:500;font-size:11px;letter-spacing:.08em}
+nav{display:flex;gap:22px;font-size:14px}
+nav a{color:#e2e8f0} nav a:hover{color:var(--gold)}
+.menu{display:none;background:none;border:0;color:#fff;font-size:26px}
+.hero{background:linear-gradient(135deg,#07172d 0%,#0e3d70 55%,#1476b8 100%);color:#fff;padding:100px 0 90px;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.2fr .8fr;align-items:center;gap:50px}
+.badge{display:inline-block;padding:7px 13px;border:1px solid rgba(255,255,255,.3);border-radius:999px;background:rgba(255,255,255,.08);font-size:13px;margin-bottom:18px}
+h1{font-size:clamp(44px,7vw,78px);line-height:1;font-weight:900;letter-spacing:-.04em}
+.hero h2{font-size:clamp(22px,3vw,34px);margin:16px 0;color:#f7d37e}
+.hero p{max-width:650px;color:#dbeafe;font-size:18px}
+.buttons{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{padding:12px 19px;border-radius:10px;font-weight:750;display:inline-block}
+.btn-primary{background:var(--gold);color:#172033}
+.btn-outline{border:1px solid rgba(255,255,255,.45);color:#fff}
+.hero-card{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:24px;padding:30px;text-align:center;box-shadow:0 25px 70px rgba(0,0,0,.18)}
+.hero-card .big-logo{width:150px;height:150px;margin:0 auto 18px;border-radius:50%;display:grid;place-items:center;background:#fff;color:var(--navy);font-size:48px;font-weight:950;border:8px solid rgba(242,184,75,.9)}
+section{padding:76px 0}
+.section-head{text-align:center;max-width:700px;margin:0 auto 38px}
+.kicker{color:var(--blue);font-weight:800;text-transform:uppercase;letter-spacing:.12em;font-size:12px}
+h2.section-title{font-size:clamp(30px,4vw,44px);color:var(--navy);margin:7px 0 10px}
+.section-head p{color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{background:#fff;border:1px solid var(--border);border-radius:18px;padding:26px;box-shadow:0 10px 30px rgba(15,23,42,.05)}
+.icon{font-size:28px;margin-bottom:10px}
+.card h3{color:var(--navy);margin-bottom:8px}
+.card p{color:var(--muted);font-size:15px}
+.about{background:var(--sky)}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.about-box{background:#fff;border-radius:22px;padding:30px;border:1px solid var(--border)}
+.about-box ul{list-style:none;margin-top:16px;display:grid;gap:11px}
+.about-box li::before{content:"✓";color:#17824b;font-weight:900;margin-right:10px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
+.stat{background:#fff;border-radius:16px;padding:20px;text-align:center;border:1px solid var(--border)}
+.stat strong{display:block;font-size:30px;color:var(--blue)}
+.events{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.event{background:#fff;border-radius:18px;border:1px solid var(--border);overflow:hidden}
+.event-top{height:100px;background:linear-gradient(135deg,#0e3d70,#1594d1);display:grid;place-items:center;color:#fff;font-size:34px}
+.event-body{padding:20px}.event-body h3{color:var(--navy);margin-bottom:6px}.event-body p{color:var(--muted);font-size:14px}
+.notice{background:var(--navy);color:#fff}
+.notice-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.notice-item{padding:22px;border:1px solid rgba(255,255,255,.15);border-radius:16px;background:rgba(255,255,255,.06)}
+.notice-item span{color:#f7d37e;font-size:12px;font-weight:800}
+.notice-item h3{margin:4px 0}
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.contact-card{background:#fff;border:1px solid var(--border);border-radius:18px;padding:28px}
+.contact-row{display:flex;gap:12px;margin:15px 0}
+.contact-row b{color:var(--navy)}
+footer{background:#061326;color:#b9c5d6;padding:35px 0}
+.footer-flex{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer strong{color:#fff}
+@media(max-width:800px){
+  nav{display:none;position:absolute;top:72px;left:0;right:0;background:var(--navy);padding:18px 5%;flex-direction:column}
+  nav.open{display:flex}.menu{display:block}
+  .hero-grid,.about-grid,.contact,.notice-grid{grid-template-columns:1fr}
+  .cards,.events{grid-template-columns:1fr}
+  .stats{grid-template-columns:1fr}
+  .hero{padding:70px 0}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="container nav">
+    <a class="brand" href="#home">
+      <img class="logo-img" src="ksn-logo.jpg" alt="KSN IIT School logo">
+      <div><strong>KSN IIT SCHOOL</strong><small>ENHANCES THE ABILITIES</small></div>
+    </a>
+    <button class="menu" onclick="document.querySelector('nav').classList.toggle('open')" aria-label="Open menu">☰</button>
+    <nav>
+      <a href="#home">Home</a><a href="#about">About</a><a href="#academics">Academics</a>
+      <a href="#events">Events</a><a href="#notices">Notices</a><a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="home">
+  <div class="container hero-grid">
+    <div>
+      <div class="badge">WELCOME TO KSN SCHOOL</div>
+      <h1>KSN IIT SCHOOL</h1>
+      <h2>Enhances the Abilities</h2>
+      <p>A modern school community focused on learning, character, creativity and the development of every student's abilities.</p>
+      <div class="buttons">
+        <a class="btn btn-primary" href="#about">Discover KSN</a>
+        <a class="btn btn-outline" href="#contact">Contact School</a>
+      </div>
+    </div>
+    <div class="hero-card">
+      <img class="big-logo-img" src="ksn-logo.jpg" alt="KSN IIT School logo">
+      <h3>Learn • Grow • Achieve</h3>
+      <p>Building confident learners for a changing world.</p>
+    </div>
+  </div>
+</section>
+
+<section id="about" class="about">
+  <div class="container">
+    <div class="section-head">
+      <div class="kicker">About KSN</div>
+      <h2 class="section-title">A place to learn and grow</h2>
+      <p>Replace this text with your school's official introduction, history, vision and mission.</p>
+    </div>
+    <div class="about-grid">
+      <div class="about-box">
+        <h3>Our Vision</h3>
+        <p>To create a supportive learning environment where students discover their strengths, develop knowledge and become responsible, confident individuals.</p>
+        <ul>
+          <li>Student-centred learning</li><li>Strong academic foundation</li>
+          <li>Creativity and critical thinking</li><li>Values, discipline and responsibility</li>
+        </ul>
+      </div>
+      <div>
+        <div class="stats">
+          <div class="stat"><strong>01</strong><span>Learning</span></div>
+          <div class="stat"><strong>02</strong><span>Character</span></div>
+          <div class="stat"><strong>03</strong><span>Excellence</span></div>
+        </div>
+        <div class="about-box" style="margin-top:18px">
+          <h3>Our Motto</h3>
+          <p>“Enhances the Abilities” — encouraging every learner to identify, strengthen and use their abilities.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="academics">
+  <div class="container">
+    <div class="section-head">
+      <div class="kicker">Academics</div>
+      <h2 class="section-title">Learning that builds confidence</h2>
+      <p>Add your school's actual classes, curriculum, subjects and academic programs here.</p>
+    </div>
+    <div class="cards">
+      <div class="card"><div class="icon">📚</div><h3>Core Academics</h3><p>Strong foundations in languages, mathematics, science and social studies.</p></div>
+      <div class="card"><div class="icon">🔬</div><h3>Practical Learning</h3><p>Activities and projects that connect classroom concepts with real-world learning.</p></div>
+      <div class="card"><div class="icon">🎨</div><h3>Beyond Academics</h3><p>Encouraging creativity, communication, sports, arts and leadership.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="events" class="about">
+  <div class="container">
+    <div class="section-head">
+      <div class="kicker">School Life</div>
+      <h2 class="section-title">Events & Activities</h2>
+      <p>Replace these sample cards with your school's real events.</p>
+    </div>
+    <div class="events">
+      <div class="event"><div class="event-top">🏆</div><div class="event-body"><h3>Achievements</h3><p>Celebrate student success in academics, sports and competitions.</p></div></div>
+      <div class="event"><div class="event-top">🎭</div><div class="event-body"><h3>Cultural Events</h3><p>Showcase creativity, talent and the vibrant school community.</p></div></div>
+      <div class="event"><div class="event-top">⚽</div><div class="event-body"><h3>Sports & Clubs</h3><p>Build teamwork, discipline and confidence through activities.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="notices" class="notice">
+  <div class="container">
+    <div class="section-head">
+      <div class="kicker" style="color:#f7d37e">Latest</div>
+      <h2 class="section-title" style="color:#fff">School Notices</h2>
+      <p style="color:#cbd5e1">Add official announcements here.</p>
+    </div>
+    <div class="notice-grid">
+      <div class="notice-item"><span>NOTICE</span><h3>Welcome to the KSN website</h3><p>School announcements can be displayed in this section.</p></div>
+      <div class="notice-item"><span>UPDATE</span><h3>Academic Information</h3><p>Add examination dates, holidays and important updates here.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="container">
+    <div class="section-head">
+      <div class="kicker">Contact</div>
+      <h2 class="section-title">Get in touch</h2>
+      <p>Replace the placeholders below with your school's official contact details.</p>
+    </div>
+    <div class="contact">
+      <div class="contact-card">
+        <h3>KSN School</h3>
+        <div class="contact-row"><span>📍</span><div><b>Address</b><br>Prasannanjaneya Nagar, G. Ragampeta, Andhra Pradesh 533440</div></div>
+        <div class="contact-row"><span>☎️</span><div><b>Phone</b><br>Official school phone number</div></div>
+        <div class="contact-row"><span>✉️</span><div><b>Email</b><br>Official school email</div></div>
+      </div>
+      <div class="contact-card">
+        <h3>Quick Links</h3>
+        <p style="margin-top:12px;color:#64748b">Admissions · Academics · Notices · Gallery · Events · Contact</p>
+        <p style="margin-top:18px;color:#64748b;font-size:14px">Only publish student photos and personal information with appropriate school permission.</p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="container footer-flex">
+    <div><strong>KSN IIT School</strong><br>Enhances the Abilities</div>
+    <div>© 2026 KSN IIT School. All rights reserved.</div>
+  </div>
+</footer>
+</body>
+</html>
